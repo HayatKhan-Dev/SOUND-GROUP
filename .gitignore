@@ -1,0 +1,19 @@
+
+# Local database credentials
+/config/db.php
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded media files
+/uploads/*
+!/uploads/.gitkeep
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

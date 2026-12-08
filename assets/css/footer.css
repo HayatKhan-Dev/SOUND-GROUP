@@ -1,0 +1,370 @@
+
+/* =========================================
+   SOUND GROUP — FOOTER
+========================================= */
+
+.site-footer {
+    position: relative;
+    width: 100%;
+
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+
+    overflow: hidden;
+}
+
+
+/* Main Container */
+.footer-container {
+    width: min(calc(100% - 2rem), var(--container-width));
+    margin-inline: auto;
+}
+
+
+/* =========================================
+   FOOTER TOP SECTION
+========================================= */
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+
+    padding-block: 4.5rem;
+}
+
+
+/* =========================================
+   BRAND INTRODUCTION
+========================================= */
+
+.footer-intro {
+    max-width: 320px;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+
+    text-decoration: none;
+}
+
+.footer-brand-name {
+    display: inline-flex;
+    align-items: baseline;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.footer-brand-name span:first-child {
+    color: var(--accent-strong);
+}
+
+.footer-brand-dot {
+    width: 8px;
+    height: 8px;
+
+    margin-left: 6px;
+    align-self: flex-end;
+    margin-bottom: 3px;
+
+    background: var(--accent);
+    border-radius: 50%;
+
+    box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.4);
+}
+
+.footer-description {
+    max-width: 290px;
+    margin-top: 1.25rem;
+
+    color: var(--text-secondary);
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   FOOTER NAVIGATION GRID
+========================================= */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 2rem;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.col-heading {
+    position: relative;
+
+    margin-bottom: 1.4rem;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+
+/* Links List */
+.col-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 0.95rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* Individual Links */
+.col-link {
+    position: relative;
+
+    display: inline-flex;
+    width: fit-content;
+
+    padding-bottom: 4px;
+
+    color: var(--text-secondary);
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition),
+        transform var(--transition);
+}
+
+.col-link small {
+    font-family: "Inter", sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+
+/* Center-to-Outside Underline */
+.col-link::before {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--accent);
+
+    border-radius: var(--radius-full);
+
+    transform: translateX(-50%);
+
+    transition: width 0.3s ease;
+}
+
+
+/* Link Hover */
+.col-link:hover {
+    color: var(--accent-strong);
+    transform: translateY(-2px);
+}
+
+.col-link:hover::before,
+.col-link:focus-visible::before {
+    width: 100%;
+}
+
+
+/* =========================================
+   FOOTER BOTTOM SECTION
+========================================= */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 2rem;
+
+    min-height: 85px;
+    padding-block: 1.25rem;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* Copyright */
+.copyright-text {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-family: "Inter", sans-serif;
+}
+
+.copyright-text small {
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.social-label {
+    color: var(--text-secondary);
+
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.social-link {
+    display: grid;
+    place-items: center;
+
+    width: 37px;
+    height: 37px;
+
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.social-link:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.site-footer a:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+
+        padding-block: 3.5rem;
+    }
+
+    .footer-intro {
+        max-width: 450px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .footer-container {
+        width: min(calc(100% - 2rem), var(--container-width));
+    }
+
+    .footer-top {
+        gap: 2.5rem;
+        padding-block: 3rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 2.5rem;
+        column-gap: 1.5rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+
+        padding-block: 1.5rem;
+    }
+
+    .footer-social {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+}
+
+
+/* Small Mobile */
+@media (max-width: 360px) {
+
+    .footer-grid {
+        column-gap: 1rem;
+    }
+
+    .col-heading {
+        font-size: 0.9rem;
+    }
+
+    .col-link small {
+        font-size: 0.8rem;
+    }
+
+}
