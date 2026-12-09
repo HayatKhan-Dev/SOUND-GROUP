@@ -689,6 +689,326 @@ include __DIR__ . "/includes/header.php";
 
 
     <!-- =========================================
+     SOUND — CINEMATIC STORY SECTION
+========================================= -->
+
+    <section class="sound-story" id="about" aria-labelledby="story-title">
+
+        <div class="story-container">
+
+            <!-- Story Introduction -->
+            <div class="story-intro">
+
+                <div class="story-intro-label">
+                    <span class="eyebrow-dot"></span>
+                    THE STORY OF SOUND
+                    <span class="story-edition">001 / DISCOVERY</span>
+                </div>
+
+                <h2 class="story-main-title" id="story-title">
+
+                    Every journey begins
+                    with a
+
+                    <span class="story-main-highlight">
+                        sound.
+                    </span>
+
+                    <span class="story-main-ending">
+                        Ours leads to
+                        <span>discovery.</span>
+                    </span>
+
+                </h2>
+
+                <p class="story-intro-description">
+                    Some moments are made of melodies.
+                    Others are told through images, stories and creativity.
+
+                    At SOUND, we bring these experiences together
+                    in one place, waiting for you to explore.
+                </p>
+
+                <div class="story-scroll-indicator">
+
+                    <span class="story-scroll-line"></span>
+
+                    <span>
+                        SCROLL TO DISCOVER OUR STORY
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Story Chapters -->
+            <div class="story-chapters">
+
+
+                <!-- =================================
+                 CHAPTER 01 — MUSIC
+            ================================== -->
+
+                <article class="story-chapter">
+
+                    <!-- Visual Panel -->
+                    <div class="chapter-visual chapter-music-visual">
+
+                        <div class="chapter-visual-number">
+                            01
+                        </div>
+
+                        <div class="chapter-visual-rings">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="chapter-visual-center">
+
+                            <i class="fa-solid fa-wave-square"></i>
+
+                        </div>
+
+                        <div class="chapter-visual-caption">
+                            <span>01 / THE FIRST NOTE</span>
+                            <span>LISTEN</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Story Content -->
+                    <div class="chapter-content">
+
+                        <span class="chapter-label">
+                            CHAPTER 01
+                            <span></span>
+                            MUSIC
+                        </span>
+
+                        <h3 class="chapter-title">
+                            First, there is
+                            <span>a sound.</span>
+                        </h3>
+
+                        <p class="chapter-description">
+                            A melody that stays with you.
+                            A rhythm that changes your mood.
+                            An artist whose music feels familiar,
+                            even when you hear it for the first time.
+                        </p>
+
+                        <p class="chapter-secondary">
+                            Discover music, explore albums and
+                            find artists worth listening to.
+                        </p>
+
+                        <a href="#latest-music" class="chapter-link">
+
+                            <span>Explore the music</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================
+                 CHAPTER 02 — VIDEOS
+            ================================== -->
+
+                <article class="story-chapter">
+
+                    <!-- Visual Panel -->
+                    <div class="chapter-visual chapter-video-visual">
+
+                        <div class="chapter-visual-number">
+                            02
+                        </div>
+
+                        <div class="chapter-visual-rings">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="chapter-visual-center">
+
+                            <i class="fa-solid fa-clapperboard"></i>
+
+                        </div>
+
+                        <div class="chapter-visual-caption">
+                            <span>02 / THE MOVING PICTURE</span>
+                            <span>WATCH</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Story Content -->
+                    <div class="chapter-content">
+
+                        <span class="chapter-label">
+                            CHAPTER 02
+                            <span></span>
+                            VISUAL STORIES
+                        </span>
+
+                        <h3 class="chapter-title">
+                            Then, the picture
+                            <span>comes alive.</span>
+                        </h3>
+
+                        <p class="chapter-description">
+                            Every frame tells a story.
+                            Every visual offers a new perspective.
+                            Entertainment becomes more than
+                            something you hear.
+                        </p>
+
+                        <p class="chapter-secondary">
+                            Explore videos, discover creative content
+                            and experience stories in motion.
+                        </p>
+
+                        <a href="#latest-videos" class="chapter-link">
+
+                            <span>Explore the videos</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================
+                 CHAPTER 03 — DISCOVERY
+            ================================== -->
+
+                <article class="story-chapter">
+
+                    <!-- Visual Panel -->
+                    <div class="chapter-visual chapter-discovery-visual">
+
+                        <div class="chapter-visual-number">
+                            03
+                        </div>
+
+                        <div class="chapter-visual-rings">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="chapter-visual-center">
+
+                            <i class="fa-solid fa-compass"></i>
+
+                        </div>
+
+                        <div class="chapter-visual-caption">
+                            <span>03 / WHAT COMES NEXT</span>
+                            <span>DISCOVER</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Story Content -->
+                    <div class="chapter-content">
+
+                        <span class="chapter-label">
+                            CHAPTER 03
+                            <span></span>
+                            DISCOVERY
+                        </span>
+
+                        <h3 class="chapter-title">
+                            And the journey
+                            <span>never ends.</span>
+                        </h3>
+
+                        <p class="chapter-description">
+                            Behind every great track and every
+                            unforgettable video is a creator
+                            with a story worth discovering.
+                        </p>
+
+                        <p class="chapter-secondary">
+                            Explore different artists, albums,
+                            genres and the creativity behind them.
+                        </p>
+
+                        <a href="artists.php" class="chapter-link">
+
+                            <span>Discover artists</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- Final Story Statement -->
+            <div class="story-finale">
+
+                <span class="story-finale-label">
+                    THE END OF THIS STORY?
+                </span>
+
+                <h2>
+                    Not even
+                    <span>close.</span>
+                </h2>
+
+                <p>
+                    There's always another sound to hear,
+                    another story to watch and another artist to discover.
+                </p>
+
+                <a href="#latest-music" class="story-finale-link">
+
+                    <span>Start exploring</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+                <div class="story-finale-wordmark">
+                    SOUND<span>.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- =========================================
      SOUND — MEDIA DETAILS MODAL
 ========================================= -->
 
