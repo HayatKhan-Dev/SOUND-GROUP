@@ -1,0 +1,453 @@
+
+/* =========================================
+   SOUND — AUTHENTICATION PAGES
+========================================= */
+
+.auth-page {
+    position: relative;
+    min-height: 75vh;
+    padding: clamp(3rem, 6vw, 6rem) 1.5rem;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(var(--accent-rgb), 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(34, 211, 238, 0.07),
+            transparent 30%
+        );
+
+    overflow: hidden;
+}
+
+.auth-shell {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.auth-intro {
+    max-width: 470px;
+}
+
+.auth-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 1.5rem;
+
+    color: var(--accent-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.eyebrow-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+}
+
+.auth-intro h1 {
+    margin-bottom: 1.5rem;
+
+    color: var(--text-primary);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.auth-intro h1 span {
+    display: block;
+    color: var(--accent-strong);
+}
+
+.auth-intro-text {
+    max-width: 420px;
+
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.auth-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    margin-top: 2.8rem;
+}
+
+.auth-benefit {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.benefit-icon {
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.auth-benefit h3 {
+    margin-bottom: 4px;
+
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.auth-benefit p {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   QUOTE
+========================================= */
+
+.auth-quote {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 3rem;
+}
+
+.quote-line {
+    width: 30px;
+    height: 2px;
+    flex-shrink: 0;
+
+    background: var(--accent);
+}
+
+.auth-quote p {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+
+/* =========================================
+   AUTHENTICATION CARD
+========================================= */
+
+.auth-card {
+    width: 100%;
+    padding: clamp(1.5rem, 4vw, 2.8rem);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+.auth-card-header {
+    margin-bottom: 2rem;
+}
+
+.auth-card-label {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+
+    color: var(--accent-strong);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.auth-card-header h2 {
+    margin-bottom: 0.6rem;
+
+    color: var(--text-primary);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+}
+
+.auth-card-header > p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.auth-id-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 1rem;
+
+    color: var(--accent-strong) !important;
+    font-size: 0.78rem !important;
+}
+
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+.auth-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.form-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   FORM LABELS
+========================================= */
+
+.form-group label {
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.form-group input {
+    width: 100%;
+    height: 48px;
+    padding: 13px 15px;
+
+    color: var(--text-primary);
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.form-group input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+
+/* Password Hint */
+
+.input-hint {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.auth-submit-btn {
+    width: 100%;
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 1.8rem;
+    padding: 14px 20px;
+
+    color: #FFFFFF;
+    background: var(--accent);
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.auth-submit-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(var(--accent-rgb), 0.3);
+}
+
+.auth-submit-btn:active {
+    transform: translateY(0);
+}
+
+.auth-submit-btn:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   LOGIN LINK
+========================================= */
+
+.auth-switch {
+    margin-top: 1.5rem;
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: var(--accent-strong);
+
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color var(--transition);
+}
+
+.auth-switch a:hover {
+    color: var(--text-primary);
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .auth-shell {
+        max-width: 650px;
+
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .auth-intro {
+        max-width: 600px;
+    }
+
+    .auth-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .auth-quote {
+        margin-top: 2rem;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+
+    .auth-page {
+        padding: 2.5rem 1rem;
+    }
+
+    .auth-shell {
+        gap: 2.5rem;
+    }
+
+    .auth-intro h1 {
+        font-size: 2.5rem;
+    }
+
+    .auth-benefits {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .auth-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-full {
+        grid-column: auto;
+    }
+
+    .auth-card {
+        padding: 1.4rem;
+    }
+
+}
