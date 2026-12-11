@@ -580,3 +580,41 @@
 .password-toggle i {
     pointer-events: none;
 }
+
+
+
+/* =========================================
+   SOUND — LOGIN PAGE
+========================================= */
+
+.login-card {
+    max-width: 560px;
+    justify-self: end;
+}
+
+.login-form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+}
+
+
+/* =========================================
+   RESPONSIVE — LOGIN PAGE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .login-card {
+        max-width: 650px;
+        justify-self: stretch;
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .login-card {
+        max-width: 100%;
+    }
+
+}

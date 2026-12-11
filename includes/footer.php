@@ -189,7 +189,8 @@
 
 
 <!-- Shared JavaScript -->
-<script src="assets/js/theme.js?v=2"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/pages/auth.js"></script>
 <script src="assets/js/pages/media-modal.js" defer></script>
 
 </body>
