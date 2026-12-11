@@ -1,53 +1,84 @@
 <?php
-    $pageTitle = "Create Account | SOUND";
-    $pageStylesheet = "assets/css/pages/auth.css";
+$pageTitle = "Create Account | SOUND";
+$pageStylesheet = "assets/css/pages/auth.css";
+$pageScripts = [
+    "assets/js/pages/auth.js"
+];
 
-    include "config/db.php";
+include "config/db.php";
 
-    $error = "";
-    
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-       $name = trim($_POST['name'] ?? '');
-       $address = trim($_POST['address'] ?? '');
-       $phone = trim($_POST['phone'] ?? '');
-       $email = trim($_POST['email'] ?? '');
-       $password = $_POST['password'] ?? '';
+$error = "";
+$success = "";
 
-       if ($name === '' || $address === '' || $phone === '' || $email === ''|| $password === '') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim($_POST['name'] ?? '');
+    $address = trim($_POST['address'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if ($name === '' || $address === '' || $phone === '' || $email === '' || $password === '') {
         $error = 'All fields are required!';
-       } else if (strlen($name) > 100) {
-           $error = 'Name cannot be longer than 100 characters!';
-       } else if (strlen($address) > 500) {
+    } else if (strlen($name) > 100) {
+        $error = 'Name cannot be longer than 100 characters!';
+    } else if (strlen($address) > 500) {
         $error = 'Address cannot be longer than 500 characters!';
-       } else if (strlen($phone) > 30) {
+    } else if (strlen($phone) > 30) {
         $error = 'Phone number cannot be longer than 30 characters!';
-       } else if (strlen($email) > 255) {
+    } else if (strlen($email) > 255) {
         $error = 'Email Address cannot be longer than 255 characters!';
-        } else if (strlen($password) < 8) {
+    } else if (strlen($password) < 8) {
         $error = 'Password must contain at least 8 character.';
-       } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Invalid Email!';
-       } else {
-        $checkEmail = mysqli_prepare($conn , 'SELECT id FROM users WHERE email = ? LIMIT 1');
+    } else {
+        $checkEmail = mysqli_prepare($conn, 'SELECT id FROM users WHERE email = ? LIMIT 1');
         if (!$checkEmail) {
             $error = "Something went wrong. Please try again.";
         } else {
-            mysqli_stmt_bind_param($checkEmail , "s" , $email);
+            mysqli_stmt_bind_param($checkEmail, "s", $email);
             mysqli_stmt_execute($checkEmail);
             mysqli_stmt_store_result($checkEmail);
             if (mysqli_stmt_num_rows($checkEmail) > 0) {
                 $error = 'This email is already registered.';
             } else {
-                $random = random_bytes(4);
-                $hex = bin2hex($random);
-                $userId = "SND-" . strtoupper($hex);
+                $checkUserId = mysqli_prepare($conn, "SELECT id FROM users WHERE user_id = ? LIMIT 1");
+                if (!$checkUserId) {
+                    $error = "Something went wrong. Please try again.";
+                } else {
+                    do {
+                        $userId = "SND-" . strtoupper(bin2hex(random_bytes(4)));
+
+                        mysqli_stmt_bind_param($checkUserId, "s", $userId);
+                        mysqli_stmt_execute($checkUserId);
+                        mysqli_stmt_store_result($checkUserId);
+                        $userIdExists = mysqli_stmt_num_rows($checkUserId) > 0;
+                        mysqli_stmt_free_result($checkUserId);
+                    } while ($userIdExists);
+                    mysqli_stmt_close($checkUserId);
+                }
             }
             mysqli_stmt_close($checkEmail);
-        }
-       }
-    }
 
-    include "includes/header.php";
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            $insertUser = mysqli_prepare($conn, "INSERT INTO users (user_id, name, address, phone, email, password) VALUES (?, ?, ?, ?, ?, ?)");
+
+            if (!$insertUser) {
+                $error = "Something went wrong. Please try again.";
+            } else {
+                mysqli_stmt_bind_param($insertUser, 'ssssss', $userId, $name, $address, $phone, $email, $hashedPassword);
+                if (mysqli_stmt_execute($insertUser)) {
+                    $success = "Your SOUND account has been created successfully!";
+                } else {
+                    $error = "Registration failed. Please try again.";
+                }
+                mysqli_stmt_close($insertUser);
+            }
+        }
+    }
+}
+
+include "includes/header.php";
 ?>
 
 <main class="auth-page">
@@ -131,6 +162,23 @@
         <!-- Registration Card -->
         <div class="auth-card">
 
+            <?php if ($error !== ''): ?>
+
+                <div class="auth-message auth-error">
+                    <?= htmlspecialchars($error) ?>
+                </div>
+
+            <?php endif; ?>
+
+
+            <?php if ($success !== ''): ?>
+
+                <div class="auth-message auth-success">
+                    <?= htmlspecialchars($success) ?>
+                </div>
+
+            <?php endif; ?>
+
             <div class="auth-card-header">
 
                 <span class="auth-card-label">GET STARTED</span>
@@ -199,19 +247,30 @@
                     </div>
 
 
+
                     <!-- Database column: password -->
                     <div class="form-group form-group-full">
 
                         <label for="password">Password</label>
 
-                        <input type="password" id="password" name="password" placeholder="Create a password"
-                            minlength="8" autocomplete="new-password" required>
+                        <div class="password-field">
+
+                            <input type="password" id="password" name="password" placeholder="Create a password"
+                                minlength="8" autocomplete="new-password" required>
+
+                            <button type="button" class="password-toggle" data-password-toggle
+                                aria-label="Show password" aria-pressed="false">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                            </button>
+
+                        </div>
 
                         <span class="input-hint">
                             Use at least 8 characters.
                         </span>
 
                     </div>
+
 
                 </div>
 
