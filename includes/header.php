@@ -1,5 +1,9 @@
 <?php
 $pageTitle = $pageTitle ?? "SOUND | Entertainment";
+
+$isLoggedIn = isset($_SESSION['user_db_id'], $_SESSION['role']);
+$userName = $_SESSION['name'] ?? 'User';
+$userRole = $_SESSION['role'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -8,7 +12,7 @@ $pageTitle = $pageTitle ?? "SOUND | Entertainment";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
+    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/header.css?v=3">
     <link rel="stylesheet" href="assets/css/footer.css">
@@ -49,12 +53,30 @@ $pageTitle = $pageTitle ?? "SOUND | Entertainment";
             </form>
 
             <div class="auth-actions">
-                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light  dark theme" title="Toggle theme"> 
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light  dark theme"
+                    title="Toggle theme">
                     <i class="fa-solid fa-sun theme-icon theme-icon-light" aria-hidden="true"></i>
                     <i class="fa-solid fa-moon theme-icon theme-icon-dark" aria-hidden="true"></i>
                 </button>
-                <a href="login.php" class="btn-login">Login</a>
-                <a href="register.php" class="btn-register">Register</a>
+
+                <?php if ($isLoggedIn): ?>
+
+                    <span class="nav-user-name">
+                        Welcome, <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+
+                    <?php if ($userRole === 'admin'): ?>
+                        <a href="admin/dashboard.php" class="btn-login">Dashboard</a>
+                    <?php endif; ?>
+
+                    <a href="logout.php" class="btn-register">Logout</a>
+
+                <?php else: ?>
+
+                    <a href="login.php" class="btn-login">Login</a>
+                    <a href="register.php" class="btn-register">Register</a>
+
+                <?php endif; ?>
             </div>
         </nav>
     </header>

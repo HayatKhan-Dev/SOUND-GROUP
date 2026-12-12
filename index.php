@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 // Database connection
 include __DIR__ . "/config/db.php";

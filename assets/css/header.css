@@ -381,3 +381,60 @@ html[data-theme="light"] .theme-icon-light {
     }
 
 }
+
+/* =========================================
+   LOGGED-IN USER — PILL DESIGN
+========================================= */
+
+.nav-user-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 16px;
+
+    color: var(--text-primary);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition:
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.nav-user-name::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    background: var(--accent);
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
+}
+
+.nav-user-name:hover {
+    background: var(--accent-soft);
+    border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .nav-user-name {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+
+}

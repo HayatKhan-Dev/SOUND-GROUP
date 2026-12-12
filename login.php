@@ -33,7 +33,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     } else if (!password_verify($password, $row['password'])) {
                         $error = "Invalid email or password.";
                     } else {
-                        
+                        session_regenerate_id(true);
+                        $_SESSION['user_db_id'] = (int) $row['id'];
+                        $_SESSION['sound_user_id'] = $row['user_id'];
+                        $_SESSION['name'] = $row['name'];
+                        $_SESSION['email'] = $row['email'];
+                        $_SESSION['role'] = $row['role'];
+                        if ($row['role'] === 'admin') {
+                            header("Location: admin/dashboard.php");
+                            exit;
+                        } else if ($row['role'] === 'user') {
+                            header("Location: index.php");
+                            exit;
+                        } else {
+                            $_SESSION = [];
+                            session_destroy();
+                            $error = "Unable to authenticate this account.";
+                        }
                     }
                     mysqli_free_result($result);
                 }
