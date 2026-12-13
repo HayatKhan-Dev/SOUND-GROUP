@@ -1,0 +1,1025 @@
+
+/* =========================================
+   SOUND — ADMIN DASHBOARD
+   AURORA GLASS DESIGN
+========================================= */
+
+
+/* =========================================
+   GLOBAL ADMIN LAYOUT
+========================================= */
+
+.admin-body {
+    min-height: 100vh;
+
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.admin-layout {
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+
+    align-items: stretch;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-sidebar {
+    position: relative;
+
+    min-height: 100vh;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px 20px;
+
+    background: var(--bg-secondary);
+
+    border-right: 1px solid var(--border);
+}
+
+
+/* =========================================
+   SIDEBAR BRAND
+========================================= */
+
+.admin-brand {
+    display: flex;
+    flex-direction: column;
+
+    padding: 0 12px 28px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-logo {
+    display: inline-flex;
+    align-items: center;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+    text-decoration: none;
+}
+
+.admin-logo-initial {
+    color: var(--accent-strong);
+}
+
+.admin-logo-dot {
+    width: 7px;
+    height: 7px;
+
+    margin: 0 0 3px 3px;
+
+    background: var(--accent);
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.admin-brand-tagline {
+    margin-top: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-top: 28px;
+}
+
+.admin-nav-label {
+    margin: 20px 12px 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 46px;
+    padding: 0 14px;
+
+    color: var(--text-secondary);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.86rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.admin-nav-link i {
+    width: 19px;
+
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.admin-nav-link:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+}
+
+.admin-nav-link.active {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border-color: rgba(var(--accent-rgb), 0.18);
+}
+
+.admin-nav-link.active i {
+    color: var(--accent-strong);
+}
+
+
+/* =========================================
+   SIDEBAR FOOTER
+========================================= */
+
+.admin-sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-top: auto;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 10px;
+    margin-bottom: 8px;
+}
+
+.admin-avatar {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.admin-profile-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-profile-info strong {
+    overflow: hidden;
+
+    color: var(--text-primary);
+
+    font-size: 0.82rem;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-profile-info span {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+.admin-back-home,
+.admin-logout {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 11px 13px;
+
+    color: var(--text-secondary);
+
+    border-radius: var(--radius-sm);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition),
+        background var(--transition);
+}
+
+.admin-back-home:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+.admin-logout:hover {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.08);
+}
+
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.admin-main {
+    min-width: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.admin-topbar {
+    min-height: 100px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px clamp(20px, 4vw, 45px);
+
+    background: var(--header-bg);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-topbar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-topbar-eyebrow {
+    color: var(--accent-strong);
+
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.admin-topbar-left h1 {
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+
+    letter-spacing: -0.7px;
+}
+
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+
+/* =========================================
+   SYSTEM STATUS
+========================================= */
+
+.admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 13px;
+
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.08);
+
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--radius-full);
+
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.admin-status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--success);
+    border-radius: 50%;
+
+    box-shadow: 0 0 9px var(--success);
+}
+
+
+/* =========================================
+   THEME TOGGLE
+========================================= */
+
+.admin-theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--text-secondary);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.admin-theme-toggle:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.admin-theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   DASHBOARD CONTENT
+========================================= */
+
+.admin-content {
+    width: 100%;
+    min-width: 0;
+
+    flex: 1;
+
+    padding: clamp(20px, 4vw, 42px);
+}
+
+
+/* =========================================
+   ADMIN FOOTER
+========================================= */
+
+.admin-footer {
+    min-height: 76px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px clamp(20px, 4vw, 42px);
+
+    background: var(--bg-secondary);
+
+    border-top: 1px solid var(--border);
+}
+
+.admin-footer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-footer-brand {
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+.admin-footer-brand span {
+    color: var(--accent);
+}
+
+.admin-footer-left p {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.admin-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.72rem;
+}
+
+.admin-footer-version {
+    padding: 5px 10px;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .admin-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        min-height: auto;
+        height: auto;
+
+        padding: 18px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .admin-brand {
+        padding-bottom: 17px;
+    }
+
+    .admin-sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 7px;
+        margin-top: 15px;
+    }
+
+    .admin-nav-label {
+        grid-column: 1 / -1;
+        margin-top: 12px;
+    }
+
+    .admin-nav-link {
+        padding: 0 10px;
+        font-size: 0.76rem;
+    }
+
+    .admin-nav-link i {
+        font-size: 0.85rem;
+    }
+
+    .admin-sidebar-footer {
+        margin-top: 18px;
+    }
+
+    .admin-main {
+        min-height: auto;
+    }
+
+    .admin-topbar {
+        min-height: 80px;
+        padding: 15px 18px;
+    }
+
+    .admin-topbar-left h1 {
+        font-size: 1.25rem;
+    }
+
+    .admin-status {
+        padding: 8px 10px;
+        font-size: 0.68rem;
+    }
+
+    .admin-content {
+        padding: 20px 16px;
+    }
+
+    .admin-footer {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+        padding: 18px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+    .admin-topbar-eyebrow {
+        font-size: 0.57rem;
+    }
+
+    .admin-topbar-left h1 {
+        font-size: 1.1rem;
+    }
+
+    .admin-topbar-right {
+        gap: 8px;
+    }
+
+    .admin-status {
+        font-size: 0.62rem;
+    }
+
+    .admin-footer-left {
+        flex-wrap: wrap;
+    }
+
+    .admin-footer-right {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+}
+
+/* =========================================
+   ADMIN THEME TOGGLE — ICON VISIBILITY
+========================================= */
+
+/* Default: Dark theme shows Sun icon */
+.admin-theme-toggle .theme-icon {
+    display: none;
+}
+
+.admin-theme-toggle .theme-icon-light {
+    display: inline-block;
+}
+
+/* Light theme shows Moon icon */
+html[data-theme="light"] .admin-theme-toggle .theme-icon-light {
+    display: none;
+}
+
+html[data-theme="light"] .admin-theme-toggle .theme-icon-dark {
+    display: inline-block;
+}
+
+
+/* =========================================
+   DASHBOARD — WELCOME SECTION
+========================================= */
+
+.admin-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 38px;
+    padding: 30px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(var(--accent-rgb), 0.13),
+            transparent 40%
+        ),
+        var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+}
+
+.admin-welcome-content {
+    max-width: 650px;
+}
+
+.admin-section-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    color: var(--accent-strong);
+
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.admin-welcome-content h2 {
+    margin-bottom: 10px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+}
+
+.admin-welcome-content p {
+    color: var(--text-secondary);
+
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.admin-welcome-date {
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    color: var(--text-primary);
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   DATABASE ERROR MESSAGE
+========================================= */
+
+.admin-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 25px;
+    padding: 14px 18px;
+
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.admin-alert-error {
+    color: var(--danger);
+
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+
+/* =========================================
+   STATISTICS SECTION
+========================================= */
+
+.admin-stats-section {
+    width: 100%;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.admin-section-heading h3 {
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+.admin-section-heading .admin-section-eyebrow {
+    margin-bottom: 6px;
+}
+
+
+/* =========================================
+   LIVE DATABASE INDICATOR
+========================================= */
+
+.admin-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.08);
+
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--radius-full);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.admin-live-indicator span {
+    width: 7px;
+    height: 7px;
+
+    background: var(--success);
+    border-radius: 50%;
+
+    box-shadow: 0 0 9px var(--success);
+}
+
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+.admin-stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   STATISTIC CARD
+========================================= */
+
+.admin-stat-card {
+    min-width: 0;
+
+    padding: 23px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+
+    background: var(--surface-hover);
+    border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+
+/* =========================================
+   STAT CARD TOP
+========================================= */
+
+.admin-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.admin-stat-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    font-size: 1.1rem;
+}
+
+
+/* Individual Icon Styles */
+
+.users-stat-icon {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+.music-stat-icon {
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.10);
+}
+
+.videos-stat-icon {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.10);
+}
+
+.artists-stat-icon {
+    color: #F59E0B;
+    background: rgba(245, 158, 11, 0.10);
+}
+
+
+/* =========================================
+   STAT CATEGORY
+========================================= */
+
+.admin-stat-category {
+    color: var(--text-secondary);
+
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+
+/* =========================================
+   STAT CARD INFORMATION
+========================================= */
+
+.admin-stat-info p {
+    margin-bottom: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.admin-stat-info h4 {
+    margin-bottom: 7px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-stat-info > span {
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .admin-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 24px;
+        margin-bottom: 30px;
+    }
+
+    .admin-welcome-date {
+        align-self: flex-start;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .admin-stat-card {
+        padding: 20px;
+    }
+
+    .admin-stat-top {
+        margin-bottom: 18px;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-live-indicator {
+        font-size: 0.66rem;
+    }
+
+}
