@@ -1,0 +1,636 @@
+
+/* =========================================
+   SOUND — ADD MEDIA
+   AURORA GLASS DESIGN
+========================================= */
+
+
+/* =========================================
+   PAGE LAYOUT
+========================================= */
+
+.add-media-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.add-media-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.add-media-heading h2 {
+    margin-bottom: 9px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+.add-media-heading p {
+    color: var(--text-secondary);
+
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   BACK TO LIBRARY
+========================================= */
+
+.add-media-back {
+    min-height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    color: var(--text-secondary);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.77rem;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.add-media-back:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.add-media-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 22px;
+    padding: 14px 17px;
+
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.add-media-error {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.add-media-success {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.add-media-card {
+    width: 100%;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   FORM CARD HEADER
+========================================= */
+
+.add-media-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 25px 28px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.add-media-card-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    font-size: 1.1rem;
+}
+
+.add-media-card-heading h3 {
+    margin-bottom: 5px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.add-media-card-heading p {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.add-media-form {
+    width: 100%;
+}
+
+
+/* =========================================
+   FORM SECTIONS
+========================================= */
+
+.add-media-section {
+    padding: 28px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.add-media-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 25px;
+}
+
+.section-number {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.add-media-section-heading h4 {
+    margin-bottom: 4px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.add-media-section-heading p {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+}
+
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.add-media-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.add-media-field {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   LABELS
+========================================= */
+
+.add-media-field label {
+    color: var(--text-primary);
+
+    font-size: 0.81rem;
+    font-weight: 700;
+}
+
+.required-mark {
+    color: var(--danger);
+}
+
+
+/* =========================================
+   INPUTS AND SELECTS
+========================================= */
+
+.add-media-field input:not([type="file"]),
+.add-media-field select,
+.add-media-field textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    color: var(--text-primary);
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 0.84rem;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.add-media-field input:not([type="file"]),
+.add-media-field select {
+    min-height: 48px;
+}
+
+.add-media-field textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+
+/* Placeholders */
+
+.add-media-field input::placeholder,
+.add-media-field textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+
+/* Select Options */
+
+.add-media-field select option {
+    color: var(--text-primary);
+    background: var(--surface-solid);
+}
+
+
+/* Focus */
+
+.add-media-field input:not([type="file"]):focus,
+.add-media-field select:focus,
+.add-media-field textarea:focus {
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+
+/* Field Hints */
+
+.field-hint {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+
+/* =========================================
+   FILE UPLOAD BOX
+========================================= */
+
+.media-upload-box {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    gap: 13px;
+    align-items: center;
+
+    padding: 18px;
+
+    background: var(--surface-solid);
+
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.media-upload-box:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+}
+
+.media-upload-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 1.2rem;
+}
+
+.media-upload-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.media-upload-content strong {
+    color: var(--text-primary);
+    font-size: 0.82rem;
+}
+
+.media-upload-content span {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+
+/* File Inputs */
+
+.media-upload-box input[type="file"] {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text-secondary);
+
+    font-family: inherit;
+    font-size: 0.75rem;
+}
+
+.media-upload-box input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 13px;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.media-upload-box input[type="file"]::file-selector-button:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.add-media-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 13px;
+
+    padding: 25px 28px;
+}
+
+
+/* Cancel Button */
+
+.add-media-cancel {
+    min-height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 19px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.add-media-cancel:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+
+/* Submit Button */
+
+.add-media-submit {
+    min-height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 20px;
+
+    color: #FFFFFF;
+    background: var(--accent);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.add-media-submit:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 22px rgba(var(--accent-rgb), 0.25);
+}
+
+.add-media-submit:active {
+    transform: translateY(0);
+}
+
+.add-media-submit:focus-visible,
+.add-media-cancel:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 760px) {
+
+    .add-media-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .add-media-section {
+        padding: 23px;
+    }
+
+    .add-media-card-heading {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+
+    .add-media-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .field-full {
+        grid-column: auto;
+    }
+
+    .add-media-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .add-media-section {
+        padding: 20px 16px;
+    }
+
+    .add-media-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+
+        padding: 20px 16px;
+    }
+
+    .add-media-cancel,
+    .add-media-submit {
+        width: 100%;
+    }
+
+    .media-upload-box {
+        padding: 14px;
+    }
+
+}
