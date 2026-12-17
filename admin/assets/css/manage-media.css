@@ -608,3 +608,26 @@
     }
 
 }
+
+.media-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: var(--radius-sm);
+    background: rgba(239, 68, 68, 0.10);
+    color: #EF4444;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.media-delete-btn:hover {
+    background: #EF4444;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}

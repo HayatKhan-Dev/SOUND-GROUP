@@ -144,7 +144,7 @@ include __DIR__ . "/includes/header.php";
 
 
     <?php
-    $sql = "SELECT m.id, m.title, a.artist_name, m.release_year, m.thumbnail_path, m.created_at
+    $sql = "SELECT m.id, m.title, a.artist_name, m.release_year, m.thumbnail_path, m.media_file_path, m.created_at
         FROM media AS m LEFT JOIN artists AS a ON m.artist_id = a.id WHERE m.media_type = 'music' ORDER BY m.created_at DESC LIMIT 5";
 
     $result = mysqli_query($conn, $sql);
@@ -229,6 +229,12 @@ include __DIR__ . "/includes/header.php";
                             'UTF-8'
                         );
 
+                        $audio = htmlspecialchars(
+                            trim($row['media_file_path'] ?? ''),
+                            ENT_QUOTES,
+                            'UTF-8'
+                        );
+
                         $description = htmlspecialchars(
                             $row['description'] ?? '',
                             ENT_QUOTES,
@@ -306,7 +312,7 @@ include __DIR__ . "/includes/header.php";
 
                             <!-- Modal Trigger -->
                             <button type="button" class="media-modal-trigger" data-media-type="music" data-title="<?= $title ?>"
-                                data-artist="<?= $artist ?>" data-year="<?= $year ?>" data-thumbnail="<?= $thumbnail ?>"
+                                data-artist="<?= $artist ?>" data-year="<?= $year ?>" data-thumbnail="<?= $thumbnail ?>" data-audio="<?= $audio ?>"
                                 data-description="<?= $description ?>" data-added="<?= $addedDateSafe ?>"
                                 data-genre="Not specified" data-album="Not specified"
                                 aria-label="View details for <?= $title ?>" aria-haspopup="dialog" aria-controls="media-modal">
@@ -1117,6 +1123,12 @@ include __DIR__ . "/includes/header.php";
                     </div>
 
 
+                    <!-- Audio Player -->
+                    <div class="media-modal-audio-wrapper" id="media-modal-audio-wrap" hidden>
+                        <audio id="media-modal-audio" controls preload="none" style="width:100%;margin:16px 0;"></audio>
+                    </div>
+
+
                     <!-- Footer -->
                     <div class="media-modal-footer">
 
@@ -1138,6 +1150,48 @@ include __DIR__ . "/includes/header.php";
         </section>
 
     </div>
+
+
+    <!-- Music player for the media modal -->
+    <script>
+        (function () {
+            var modal = document.getElementById('media-modal');
+            var wrap = document.getElementById('media-modal-audio-wrap');
+            var player = document.getElementById('media-modal-audio');
+
+            if (!modal || !wrap || !player) return;
+
+            function stopAudio() {
+                player.pause();
+                player.removeAttribute('src');
+                player.load();
+            }
+
+            // When a card is opened, load its audio (music only)
+            document.addEventListener('click', function (e) {
+                var trigger = e.target.closest('.media-modal-trigger');
+                if (!trigger) return;
+
+                var src = trigger.getAttribute('data-audio') || '';
+
+                stopAudio();
+
+                if (trigger.getAttribute('data-media-type') === 'music' && src !== '') {
+                    player.src = src;
+                    wrap.hidden = false;
+                } else {
+                    wrap.hidden = true;
+                }
+            });
+
+            // When the modal closes, stop the music
+            new MutationObserver(function () {
+                if (modal.hidden || modal.getAttribute('aria-hidden') === 'true') {
+                    stopAudio();
+                }
+            }).observe(modal, { attributes: true, attributeFilter: ['hidden', 'aria-hidden'] });
+        })();
+    </script>
 
 
 </main>

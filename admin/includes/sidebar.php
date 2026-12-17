@@ -35,10 +35,13 @@
             <span>Manage Music</span>
         </a>
 
-        <a href="manage-videos.php" class="admin-nav-link">
-            <i class="fa-solid fa-film"></i>
-            <span>Manage Videos</span>
-        </a>
+        <a href="manage-videos.php"
+   class="admin-nav-link <?= $currentPage === 'manage-videos.php' ? 'active' : '' ?>">
+
+    <i class="fa-solid fa-video"></i>
+    <span>Manage Videos</span>
+
+</a>
 
         <a href="manage-users.php" class="admin-nav-link">
             <i class="fa-solid fa-users"></i>
