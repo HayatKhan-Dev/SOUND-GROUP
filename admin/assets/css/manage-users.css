@@ -1,0 +1,1150 @@
+
+/* =========================================
+   SOUND — USER MANAGEMENT
+   AURORA GLASS DESIGN
+========================================= */
+
+
+/* =========================================
+   PAGE INTRODUCTION
+========================================= */
+
+.mu-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.mu-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+.mu-heading-copy {
+    max-width: 650px;
+}
+
+.mu-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 9px;
+
+    color: var(--accent-strong);
+
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.mu-heading-copy h2 {
+    margin-bottom: 9px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+.mu-heading-copy p {
+    color: var(--text-secondary);
+
+    font-size: 0.8rem;
+    line-height: 1.7;
+
+    opacity: 0.85;
+}
+
+.mu-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    flex-shrink: 0;
+}
+
+.mu-total-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 15px;
+
+    color: var(--text-secondary);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.77rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.mu-total-pill i {
+    color: var(--accent-strong);
+}
+
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.mu-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 22px;
+    padding: 14px 17px;
+
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.mu-alert-error {
+    color: var(--danger);
+
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.mu-alert-success {
+    color: var(--success);
+
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.mu-stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.mu-stat-card {
+    min-width: 0;
+
+    padding: 23px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.mu-stat-card:hover {
+    transform: translateY(-4px);
+
+    background: var(--surface-hover);
+    border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.mu-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.mu-stat-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    font-size: 1.1rem;
+}
+
+.mu-icon-total {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+.mu-icon-active {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.10);
+}
+
+.mu-icon-disabled {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.10);
+}
+
+.mu-stat-category {
+    color: var(--text-secondary);
+
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.mu-stat-info p {
+    margin-bottom: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.mu-stat-info h4 {
+    margin-bottom: 7px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    overflow-wrap: anywhere;
+}
+
+.mu-stat-info > span {
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+}
+
+
+/* =========================================
+   EDIT USER CARD
+========================================= */
+
+.mu-edit-card {
+    margin-bottom: 30px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+    scroll-margin-top: 20px;
+}
+
+.mu-edit-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 25px 28px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.mu-edit-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    font-size: 1.1rem;
+}
+
+.mu-edit-heading h3 {
+    margin-bottom: 5px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.mu-edit-heading p {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+.mu-edit-body {
+    padding: 28px;
+}
+
+.mu-edit-body .mu-alert {
+    margin-bottom: 20px;
+}
+
+/* Read-only details (User ID, role, status) */
+
+.mu-readonly {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 24px;
+}
+
+.mu-readonly-id {
+    color: var(--text-secondary);
+
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.mu-readonly-id i {
+    margin-right: 5px;
+    color: var(--accent-strong);
+}
+
+.mu-readonly-id strong {
+    color: var(--text-primary);
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.mu-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.mu-field {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mu-field-full {
+    grid-column: 1 / -1;
+}
+
+.mu-field label {
+    color: var(--text-primary);
+
+    font-size: 0.81rem;
+    font-weight: 700;
+}
+
+.mu-required {
+    color: var(--danger);
+}
+
+.mu-field input,
+.mu-field select,
+.mu-field textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    color: var(--text-primary);
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 0.84rem;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.mu-field input,
+.mu-field select {
+    min-height: 48px;
+}
+
+.mu-field textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.mu-field input::placeholder,
+.mu-field textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.mu-field select option {
+    color: var(--text-primary);
+    background: var(--surface-solid);
+}
+
+.mu-field input:focus,
+.mu-field select:focus,
+.mu-field textarea:focus {
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.mu-field-hint {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.mu-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 13px;
+
+    margin-top: 25px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.mu-primary-btn,
+.mu-submit-btn {
+    min-height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 17px;
+
+    color: #FFFFFF;
+    background: var(--accent);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.mu-primary-btn:hover,
+.mu-submit-btn:hover {
+    color: #FFFFFF;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 22px rgba(var(--accent-rgb), 0.25);
+}
+
+.mu-primary-btn:active,
+.mu-submit-btn:active {
+    transform: translateY(0);
+}
+
+.mu-cancel-btn {
+    min-height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 19px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.mu-cancel-btn:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+.mu-primary-btn:focus-visible,
+.mu-submit-btn:focus-visible,
+.mu-cancel-btn:focus-visible,
+.mu-edit-btn:focus-visible,
+.mu-disable-btn:focus-visible,
+.mu-activate-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Table action buttons */
+
+.mu-edit-btn,
+.mu-disable-btn,
+.mu-activate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 13px;
+
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.mu-edit-btn {
+    color: var(--text-secondary);
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.mu-edit-btn:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.mu-disable-btn {
+    color: #EF4444;
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.mu-disable-btn:hover {
+    color: #FFFFFF;
+    background: #EF4444;
+    transform: translateY(-2px);
+}
+
+.mu-activate-btn {
+    color: #10B981;
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.mu-activate-btn:hover {
+    color: #FFFFFF;
+    background: #10B981;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   USERS TABLE SECTION
+========================================= */
+
+.mu-table-section {
+    width: 100%;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+.mu-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 25px 25px 22px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.mu-table-heading h3 {
+    margin-bottom: 6px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.mu-table-heading p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.mu-record-count {
+    padding: 8px 12px;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.mu-filters {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        repeat(2, minmax(0, 1fr))
+        auto;
+
+    gap: 18px;
+    align-items: end;
+
+    padding: 22px 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.mu-search-box {
+    position: relative;
+}
+
+.mu-search-box i {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+
+    pointer-events: none;
+}
+
+.mu-search-box input {
+    padding-left: 40px;
+}
+
+.mu-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.mu-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.mu-table {
+    width: 100%;
+    min-width: 1150px;
+
+    /* The small gap between cells lets this muted background show through,
+       drawing soft lines between every column and row. */
+    border-collapse: separate;
+    border-spacing: 2px;
+
+    background: color-mix(in srgb, var(--text-secondary) 22%, transparent);
+
+    text-align: left;
+}
+
+.mu-table th {
+    padding: 16px 18px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.mu-table td {
+    padding: 15px 18px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    font-size: 0.79rem;
+    font-weight: 500;
+
+    vertical-align: middle;
+}
+
+.mu-table tbody tr:hover td {
+    background:
+        linear-gradient(var(--surface-hover), var(--surface-hover)),
+        var(--surface-solid);
+}
+
+.mu-table tbody tr.mu-row-editing td,
+.mu-table tbody tr.mu-row-editing:hover td {
+    background:
+        linear-gradient(var(--accent-soft), var(--accent-soft)),
+        var(--surface-solid);
+}
+
+.mu-row-number {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+}
+
+/* Keeps User ID, name, email and phone on a single line. */
+.mu-nowrap,
+.mu-date {
+    white-space: nowrap;
+}
+
+.mu-table td strong {
+    color: var(--text-primary);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.mu-table code {
+    padding: 3px 8px;
+
+    color: var(--cyan);
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.74rem;
+}
+
+.mu-you {
+    margin-left: 8px;
+    padding: 2px 8px;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+}
+
+.mu-col-actions {
+    text-align: right !important;
+    white-space: nowrap;
+}
+
+.mu-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.mu-inline-form {
+    margin: 0;
+    display: inline;
+}
+
+.mu-protected {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 6px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   BADGES
+========================================= */
+
+.mu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 11px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.mu-badge-admin {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-color: rgba(var(--accent-rgb), 0.25);
+}
+
+.mu-badge-active {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.mu-badge-disabled {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.mu-empty-state {
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 20px;
+
+    text-align: center;
+}
+
+.mu-empty-icon {
+    width: 75px;
+    height: 75px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 20px;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    font-size: 1.7rem;
+}
+
+.mu-empty-state h4 {
+    margin-bottom: 8px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.mu-empty-state p {
+    max-width: 380px;
+
+    margin-bottom: 22px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .mu-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mu-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mu-field-search,
+    .mu-filter-actions {
+        grid-column: 1 / -1;
+    }
+
+    .mu-filter-actions .mu-primary-btn,
+    .mu-filter-actions .mu-cancel-btn {
+        flex: 1;
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .mu-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .mu-stat-card {
+        padding: 20px;
+    }
+
+    .mu-stat-top {
+        margin-bottom: 18px;
+    }
+
+    .mu-edit-heading {
+        padding: 22px;
+    }
+
+    .mu-edit-body {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+   (table rows become stacked cards)
+========================================= */
+
+@media (max-width: 720px) {
+
+    .mu-table {
+        min-width: 0;
+
+        background: transparent;
+        border-spacing: 0;
+    }
+
+    .mu-table thead {
+        display: none;
+    }
+
+    .mu-table,
+    .mu-table tbody,
+    .mu-table tr,
+    .mu-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .mu-table tr {
+        padding: 10px 0;
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mu-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .mu-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 16px;
+
+        padding: 8px 18px;
+
+        background: transparent;
+
+        text-align: right;
+    }
+
+    .mu-table tbody tr:hover td,
+    .mu-table tbody tr.mu-row-editing td,
+    .mu-table tbody tr.mu-row-editing:hover td {
+        background: transparent;
+    }
+
+    .mu-table tbody tr.mu-row-editing {
+        background: var(--accent-soft);
+    }
+
+    .mu-table td::before {
+        content: attr(data-label);
+
+        flex-shrink: 0;
+
+        color: var(--text-secondary);
+
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    .mu-col-actions {
+        white-space: normal;
+    }
+
+    .mu-nowrap,
+    .mu-date {
+        white-space: normal;
+    }
+
+}
+
+
+@media (max-width: 560px) {
+
+    .mu-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 20px;
+    }
+
+    .mu-record-count {
+        align-self: flex-start;
+    }
+
+    .mu-filters {
+        grid-template-columns: 1fr;
+
+        padding: 20px;
+    }
+
+    .mu-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .mu-field-full {
+        grid-column: auto;
+    }
+
+    .mu-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .mu-form-actions .mu-cancel-btn,
+    .mu-form-actions .mu-submit-btn {
+        width: 100%;
+    }
+
+    .mu-total-pill {
+        padding: 9px 11px;
+        font-size: 0.68rem;
+    }
+
+}
