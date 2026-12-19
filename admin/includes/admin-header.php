@@ -21,6 +21,10 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
+    <?php
+    include_once __DIR__ . "/../../includes/site-appearance.php";
+    sound_render_appearance_head();
+    ?>
 </head>
 
 

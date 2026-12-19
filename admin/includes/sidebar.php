@@ -53,10 +53,11 @@
             <span>Manage Categories</span>
         </a>
 
-        <a href="site-settings.php" class="admin-nav-link">
-            <i class="fa-solid fa-gear"></i>
-            <span>Site Settings</span>
-        </a>
+        <a href="site-settings.php"
+   class="admin-nav-link <?= basename($_SERVER['PHP_SELF']) === 'site-settings.php' ? 'active' : '' ?>">
+    <i class="fa-solid fa-palette"></i>
+    <span>Site Settings</span>
+</a>
 
     </nav>
 

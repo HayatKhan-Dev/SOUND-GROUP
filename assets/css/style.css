@@ -16,6 +16,7 @@
     --success: #10B981;
     --danger: #EF4444;
     --border: rgba(255, 255, 255, 0.10);
+    --border-width: 1px;
     --shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
     --glass-blur: 18px;
     --container-width: 1200px;
@@ -144,7 +145,7 @@ ol {
 
 .glass {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: var(--border-width) solid var(--border);
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
     box-shadow: var(--shadow);
@@ -157,7 +158,7 @@ ol {
     z-index: 1000;
     width: 100%;
     background: var(--header-bg);
-    border-bottom: 1px solid var(--border);
+    border-bottom: var(--border-width) solid var(--border);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 }
@@ -211,7 +212,7 @@ ol {
     gap: 8px;
     min-height: 44px;
     padding: 11px 22px;
-    border: 1px solid transparent;
+    border: var(--border-width) solid transparent;
     border-radius: var(--radius-full);
     font-size: 0.92rem;
     font-weight: 600;
@@ -290,7 +291,7 @@ ol {
 .media-card {
     overflow: hidden;
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: var(--border-width) solid var(--border);
     border-radius: var(--radius-md);
     transition: transform 0.25s ease, border-color 0.25s ease,
                 box-shadow 0.25s ease;
@@ -330,7 +331,7 @@ ol {
     padding: 5px 11px;
     background: var(--accent-soft);
     color: var(--accent-strong);
-    border: 1px solid rgba(var(--accent-rgb), 0.25);
+    border: var(--border-width) solid rgba(var(--accent-rgb), 0.25);
     border-radius: var(--radius-full);
     font-size: 0.72rem;
     font-weight: 700;
@@ -358,7 +359,7 @@ ol {
     padding: 12px 15px;
     background: var(--surface-solid);
     color: var(--text-primary);
-    border: 1px solid var(--border);
+    border: var(--border-width) solid var(--border);
     border-radius: var(--radius-sm);
     outline: none;
     transition: border-color var(--transition);
@@ -398,7 +399,7 @@ ol {
 .site-footer {
     padding-block: 50px 25px;
     background: var(--bg-secondary);
-    border-top: 1px solid var(--border);
+    border-top: var(--border-width) solid var(--border);
 }
 
 .footer-content {

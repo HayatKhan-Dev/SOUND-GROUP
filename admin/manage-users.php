@@ -1,24 +1,18 @@
 <?php
 /*
  * admin/manage-users.php
- * Admin User Management: view, search, filter, edit, activate and disable users.
- *
- * How this page works (short version for your teacher):
- *  1. Only a logged-in admin can open it.
- *  2. Search and filters use a GET form, so the URL keeps the selected values.
- *  3. Edit and status buttons use POST forms with a hidden CSRF token.
- *  4. On success we save a message in the session and redirect (POST-Redirect-GET).
- *  5. On a validation error we show the page again with the error and typed values.
- *  6. Users are never deleted. Passwords and roles are never changed or shown here.
+ * View, search, filter, edit, activate and disable user accounts.
+ * User accounts are never deleted. Passwords and roles are never changed here.
  */
 
 session_start();
 
-/* ---------- Authentication & authorization ---------- */
+/* ---------- Authentication and authorization ---------- */
 if (!isset($_SESSION['user_db_id'])) {
     header("Location: ../login.php");
     exit;
 }
+
 if (($_SESSION['role'] ?? '') !== 'admin') {
     header("Location: ../index.php");
     exit;
@@ -26,95 +20,140 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
 
 include __DIR__ . "/../config/db.php";
 
-// Make MySQLi functions return false on errors instead of stopping the page.
+// Let this page handle database errors without displaying raw SQL errors.
 mysqli_report(MYSQLI_REPORT_OFF);
 
-/* ---------- Page variables for the admin header ---------- */
+/* ---------- Page settings ---------- */
 $pageTitle = "Manage Users | SOUND";
 $adminPageHeading = "Manage Users";
 $adminPageStylesheet = "assets/css/manage-users.css";
 
-$currentUserId = (int)$_SESSION['user_db_id'];   // the logged-in admin (users.id)
+$currentUserId = (int) $_SESSION['user_db_id'];
 
-/* ---------- Small helper functions ---------- */
+/* ---------- Helper functions ---------- */
 
-// Safe output (prevents XSS).
 function mu_h($value)
 {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// Build the query string that keeps the search and filters, e.g. "?q=ali&status=active".
+function mu_input($source, $key, $default = '')
+{
+    $value = $source[$key] ?? $default;
+    return is_scalar($value) ? (string) $value : (string) $default;
+}
+
+function mu_length($value)
+{
+    return function_exists('mb_strlen')
+        ? mb_strlen($value, 'UTF-8')
+        : strlen($value);
+}
+
+function mu_substring($value, $length)
+{
+    return function_exists('mb_substr')
+        ? mb_substr($value, 0, $length, 'UTF-8')
+        : substr($value, 0, $length);
+}
+
+// Bind a variable number of parameters safely for a prepared statement.
+function mu_bind_dynamic($stmt, $types, &$params)
+{
+    if ($types === '') {
+        return true;
+    }
+
+    $arguments = [$stmt, $types];
+
+    foreach ($params as $key => $value) {
+        $arguments[] = &$params[$key];
+    }
+
+    return call_user_func_array('mysqli_stmt_bind_param', $arguments);
+}
+
+// Preserve search and filter values after a successful POST.
 function mu_query($search, $status, $role, $extra = [])
 {
     $params = array_merge($extra, [
-        'q'      => $search,
+        'q' => $search,
         'status' => $status,
-        'role'   => $role,
+        'role' => $role
     ]);
-    $params = array_filter($params, function ($v) { return $v !== '' && $v !== null; });
+
+    $params = array_filter($params, function ($value) {
+        return $value !== '' && $value !== null;
+    });
+
     return empty($params) ? '' : '?' . http_build_query($params);
 }
 
-// Save a message in the session, then redirect (POST-Redirect-GET).
+// Store a message and redirect using POST-Redirect-GET.
 function mu_redirect($type, $message, $search, $status, $role)
 {
-    $_SESSION['mu_flash'] = ['type' => $type, 'message' => $message, 'section' => 'top'];
+    $_SESSION['mu_flash'] = [
+        'type' => $type,
+        'message' => $message,
+        'section' => 'top'
+    ];
+
     header("Location: manage-users.php" . mu_query($search, $status, $role));
     exit;
 }
 
-// Print a success/error box if the message belongs to this area of the page.
 function mu_show_flash($flash, $section)
 {
-    if ($flash && $flash['section'] === $section) {
-        $isSuccess = $flash['type'] === 'success';
+    if ($flash && ($flash['section'] ?? '') === $section) {
+        $isSuccess = ($flash['type'] ?? '') === 'success';
+
         echo '<div class="mu-alert ' . ($isSuccess ? 'mu-alert-success' : 'mu-alert-error') . '" role="' . ($isSuccess ? 'status' : 'alert') . '">';
         echo '<i class="fa-solid ' . ($isSuccess ? 'fa-circle-check' : 'fa-circle-exclamation') . '"></i>';
-        echo '<span>' . mu_h($flash['message']) . '</span></div>';
+        echo '<span>' . mu_h($flash['message'] ?? '') . '</span></div>';
     }
 }
 
 /* ---------- CSRF token ---------- */
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+if (empty($_SESSION['mu_csrf_token'])) {
+    $_SESSION['mu_csrf_token'] = bin2hex(random_bytes(32));
 }
-$csrf = $_SESSION['csrf_token'];
 
-/* ---------- Flash message from a previous request ---------- */
+$csrf = $_SESSION['mu_csrf_token'];
+
+/* ---------- Flash message ---------- */
 $flash = $_SESSION['mu_flash'] ?? null;
 unset($_SESSION['mu_flash']);
 
-/* ---------- Search and filter values (GET normally, POST when a form is submitted) ---------- */
+/* ---------- Search and filter values ---------- */
 $input = ($_SERVER['REQUEST_METHOD'] === 'POST') ? $_POST : $_GET;
 
-$search = mb_substr(trim($input['q'] ?? ''), 0, 100);
+$search = trim(mu_substring(trim(mu_input($input, 'q')), 100));
 
-$statusFilter = $input['status'] ?? '';
+$statusFilter = mu_input($input, 'status');
 if (!in_array($statusFilter, ['active', 'disabled'], true)) {
     $statusFilter = '';
 }
 
-$roleFilter = $input['role'] ?? '';
+$roleFilter = mu_input($input, 'role');
 if (!in_array($roleFilter, ['admin', 'user'], true)) {
     $roleFilter = '';
 }
 
-$editId = 0;          // users.id of the user being edited (0 = not editing)
-$editValues = null;   // values shown in the edit form
+$editId = 0;
+$editValues = null;
 
 /* =====================================================================
-   HANDLE FORM SUBMISSIONS (POST)
+   HANDLE FORM SUBMISSIONS
    ===================================================================== */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $action = $_POST['action'] ?? '';
+    $action = mu_input($_POST, 'action');
     $error = '';
     $errorSection = 'top';
+    $id = filter_var(mu_input($_POST, 'id', '0'), FILTER_VALIDATE_INT);
+    $submittedToken = mu_input($_POST, 'csrf_token');
 
-    $id = filter_var($_POST['id'] ?? 0, FILTER_VALIDATE_INT);
-
-    if (!isset($_POST['csrf_token']) || !hash_equals($csrf, (string)$_POST['csrf_token'])) {
+    if (!hash_equals($csrf, $submittedToken)) {
         $error = "Security check failed. Please reload the page and try again.";
     } elseif (!in_array($action, ['edit', 'disable', 'activate'], true)) {
         $error = "Invalid request.";
@@ -122,180 +161,297 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Invalid user ID.";
     }
 
-    /* ----- ACTIVATE / DISABLE ----- */
-    if ($error === '' && ($action === 'disable' || $action === 'activate')) {
+    /* ----- ACTIVATE OR DISABLE ACCOUNT ----- */
+    if ($error === '' && in_array($action, ['disable', 'activate'], true)) {
 
-        // Load the target user (we decide everything from the database, not from the form).
-        $stmt = mysqli_prepare($conn, "SELECT name, role, status FROM users WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "i", $id);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_bind_result($stmt, $targetName, $targetRole, $targetStatus);
-        $found = mysqli_stmt_fetch($stmt);
-        mysqli_stmt_close($stmt);
+        $stmt = mysqli_prepare(
+            $conn,
+            "SELECT name, role, status FROM users WHERE id = ? LIMIT 1"
+        );
 
-        $newStatus = ($action === 'disable') ? 'disabled' : 'active';
-
-        if (!$found) {
-            $error = "User not found.";
-        } elseif ($id === $currentUserId) {
-            $error = "You cannot change the status of your own account.";
-        } elseif ($targetRole !== 'user') {
-            $error = "Administrator accounts are protected. Their status cannot be changed from this page.";
-        } elseif ($targetStatus === $newStatus) {
-            $error = "\"$targetName\" is already $newStatus.";
+        if (!$stmt) {
+            $error = "Unable to retrieve this account. Please try again.";
         } else {
-            // "AND role = 'user'" is an extra safety net: admins can never be changed here.
-            $stmt = mysqli_prepare($conn, "UPDATE users SET status = ? WHERE id = ? AND role = 'user'");
-            mysqli_stmt_bind_param($stmt, "si", $newStatus, $id);
-            $ok = mysqli_stmt_execute($stmt);
-            mysqli_stmt_close($stmt);
+            mysqli_stmt_bind_param($stmt, "i", $id);
+            $executed = mysqli_stmt_execute($stmt);
 
-            if ($ok) {
-                $word = ($newStatus === 'active') ? 'activated' : 'disabled';
-                mu_redirect('success', "Account \"$targetName\" was $word.", $search, $statusFilter, $roleFilter);
+            if (!$executed) {
+                $error = "Unable to retrieve this account. Please try again.";
+                mysqli_stmt_close($stmt);
+            } else {
+                mysqli_stmt_bind_result($stmt, $targetName, $targetRole, $targetStatus);
+                $found = mysqli_stmt_fetch($stmt);
+                mysqli_stmt_close($stmt);
+
+                $newStatus = ($action === 'disable') ? 'disabled' : 'active';
+
+                if (!$found) {
+                    $error = "User not found.";
+                } elseif ($id === $currentUserId) {
+                    $error = "You cannot change the status of your own account.";
+                } elseif ($targetRole !== 'user') {
+                    $error = "Administrator accounts are protected. Their status cannot be changed here.";
+                } elseif ($targetStatus === $newStatus) {
+                    $error = "This account is already " . $newStatus . ".";
+                } else {
+                    // The WHERE conditions provide a second check against changing an admin
+                    // or overwriting a status that changed after the SELECT query.
+                    $updateStmt = mysqli_prepare(
+                        $conn,
+                        "UPDATE users SET status = ? WHERE id = ? AND role = 'user' AND status = ?"
+                    );
+
+                    if (!$updateStmt) {
+                        $error = "Unable to update this account. Please try again.";
+                    } else {
+                        mysqli_stmt_bind_param($updateStmt, "sis", $newStatus, $id, $targetStatus);
+                        $updated = mysqli_stmt_execute($updateStmt);
+                        $affectedRows = mysqli_stmt_affected_rows($updateStmt);
+                        mysqli_stmt_close($updateStmt);
+
+                        if ($updated && $affectedRows === 1) {
+                            $word = ($newStatus === 'active') ? 'activated' : 'disabled';
+                            mu_redirect('success', "Account \"$targetName\" was $word.", $search, $statusFilter, $roleFilter);
+                        }
+
+                        $error = "The account could not be updated. It may have changed; refresh and try again.";
+                    }
+                }
             }
-            $error = "A database error occurred. Please try again.";
         }
     }
 
-    /* ----- EDIT BASIC INFORMATION ----- */
+    /* ----- EDIT BASIC USER INFORMATION ----- */
     if ($error === '' && $action === 'edit') {
         $errorSection = 'edit';
 
-        $name    = trim($_POST['name'] ?? '');
-        $address = trim($_POST['address'] ?? '');
-        $phone   = trim($_POST['phone'] ?? '');
-        $email   = trim($_POST['email'] ?? '');
+        $name = trim(mu_input($_POST, 'name'));
+        $address = trim(mu_input($_POST, 'address'));
+        $phone = trim(mu_input($_POST, 'phone'));
+        $email = trim(mu_input($_POST, 'email'));
 
-        // Keep what the admin typed so the form is refilled if there is an error.
+        // Keep entered values in the form if validation fails.
         $editId = $id;
-        $editValues = ['name' => $name, 'address' => $address, 'phone' => $phone, 'email' => $email];
+        $editValues = [
+            'name' => $name,
+            'address' => $address,
+            'phone' => $phone,
+            'email' => $email
+        ];
 
         if ($name === '') {
             $error = "Name cannot be empty.";
-        } elseif (mb_strlen($name) > 100) {
+        } elseif (mu_length($name) > 100) {
             $error = "Name must be 100 characters or fewer.";
-        } elseif (mb_strlen($address) > 500) {
+        } elseif (mu_length($address) > 500) {
             $error = "Address must be 500 characters or fewer.";
-        } elseif (mb_strlen($phone) > 30) {
+        } elseif (mu_length($phone) > 30) {
             $error = "Phone must be 30 characters or fewer.";
-        } elseif ($phone !== '' && !preg_match('/^[0-9+\-\s()]+$/', $phone)) {
-            $error = "Phone can only contain digits, spaces, + - and parentheses.";
         } elseif ($email === '') {
             $error = "Email cannot be empty.";
-        } elseif (mb_strlen($email) > 255) {
+        } elseif (mu_length($email) > 255) {
             $error = "Email must be 255 characters or fewer.";
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error = "Please enter a valid email address.";
         }
 
+        // Check that the account still exists.
         if ($error === '') {
-            // The user must exist.
-            $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE id = ?");
-            mysqli_stmt_bind_param($stmt, "i", $id);
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_store_result($stmt);
-            $exists = mysqli_stmt_num_rows($stmt) > 0;
-            mysqli_stmt_close($stmt);
+            $checkStmt = mysqli_prepare($conn, "SELECT id FROM users WHERE id = ? LIMIT 1");
 
-            if (!$exists) {
-                $error = "User not found.";
-                $errorSection = 'top';
-                $editId = 0;
-                $editValues = null;
+            if (!$checkStmt) {
+                $error = "Unable to verify this account. Please try again.";
+            } else {
+                mysqli_stmt_bind_param($checkStmt, "i", $id);
+                $checkExecuted = mysqli_stmt_execute($checkStmt);
+
+                if (!$checkExecuted) {
+                    $error = "Unable to verify this account. Please try again.";
+                } else {
+                    mysqli_stmt_store_result($checkStmt);
+                    $exists = mysqli_stmt_num_rows($checkStmt) > 0;
+                    if (!$exists) {
+                        $error = "User not found.";
+                        $errorSection = 'top';
+                        $editId = 0;
+                        $editValues = null;
+                    }
+                }
+
+                mysqli_stmt_close($checkStmt);
             }
         }
 
+        // Check that another account does not already use this email.
         if ($error === '') {
-            // Duplicate email check (ignore the user being edited).
-            $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ? AND id <> ? LIMIT 1");
-            mysqli_stmt_bind_param($stmt, "si", $email, $id);
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_store_result($stmt);
-            $duplicate = mysqli_stmt_num_rows($stmt) > 0;
-            mysqli_stmt_close($stmt);
+            $duplicateStmt = mysqli_prepare(
+                $conn,
+                "SELECT id FROM users WHERE email = ? AND id <> ? LIMIT 1"
+            );
 
-            if ($duplicate) {
-                $error = "Another account already uses this email address.";
+            if (!$duplicateStmt) {
+                $error = "Unable to verify the email address. Please try again.";
+            } else {
+                mysqli_stmt_bind_param($duplicateStmt, "si", $email, $id);
+                $duplicateExecuted = mysqli_stmt_execute($duplicateStmt);
+
+                if (!$duplicateExecuted) {
+                    $error = "Unable to verify the email address. Please try again.";
+                } else {
+                    mysqli_stmt_store_result($duplicateStmt);
+                    $duplicate = mysqli_stmt_num_rows($duplicateStmt) > 0;
+                    if ($duplicate) {
+                        $error = "Another account already uses this email address.";
+                    }
+                }
+
+                mysqli_stmt_close($duplicateStmt);
             }
         }
 
+        // Only update the four editable fields. User ID, role and password stay unchanged.
         if ($error === '') {
-            // Only these four columns are updated. user_id, role, status and password are untouched.
-            $stmt = mysqli_prepare($conn, "UPDATE users SET name = ?, address = ?, phone = ?, email = ? WHERE id = ?");
-            mysqli_stmt_bind_param($stmt, "ssssi", $name, $address, $phone, $email, $id);
-            if (mysqli_stmt_execute($stmt)) {
-                mysqli_stmt_close($stmt);
-                mu_redirect('success', "User \"$name\" was updated successfully.", $search, $statusFilter, $roleFilter);
+            $updateStmt = mysqli_prepare(
+                $conn,
+                "UPDATE users
+                 SET name = ?, address = ?, phone = ?, email = ?, updated_at = CURRENT_TIMESTAMP
+                 WHERE id = ?"
+            );
+
+            if (!$updateStmt) {
+                $error = "Unable to prepare the account update. Please try again.";
+            } else {
+                mysqli_stmt_bind_param($updateStmt, "ssssi", $name, $address, $phone, $email, $id);
+                $updated = mysqli_stmt_execute($updateStmt);
+                $statementError = mysqli_stmt_errno($updateStmt);
+                mysqli_stmt_close($updateStmt);
+
+                if ($updated) {
+                    mu_redirect('success', "User \"$name\" was updated successfully.", $search, $statusFilter, $roleFilter);
+                }
+
+                $error = ($statementError === 1062)
+                    ? "Another account already uses this email address."
+                    : "Unable to update this account. Please try again.";
             }
-            $errno = mysqli_stmt_errno($stmt);
-            mysqli_stmt_close($stmt);
-            $error = ($errno == 1062)
-                ? "Another account already uses this email address."
-                : "A database error occurred. Please try again.";
         }
     }
 
-    // If we get here, something went wrong: show the error on this request (no redirect).
     if ($error !== '') {
-        $flash = ['type' => 'danger', 'message' => $error, 'section' => $errorSection];
-    }
-}
-
-/* =====================================================================
-   EDIT MODE (GET): ?edit=5  (5 is users.id)
-   ===================================================================== */
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' && isset($_GET['edit'])) {
-    $requestedId = filter_input(INPUT_GET, 'edit', FILTER_VALIDATE_INT);
-    if ($requestedId && $requestedId > 0) {
-        $editId = $requestedId;
-    } else {
-        $flash = ['type' => 'danger', 'message' => "Invalid user ID.", 'section' => 'top'];
-    }
-}
-
-// Load the user being edited (for the read-only details and the form values).
-$editUser = null;
-if ($editId > 0) {
-    $stmt = mysqli_prepare($conn, "SELECT id, user_id, name, address, phone, email, role, status FROM users WHERE id = ?");
-    mysqli_stmt_bind_param($stmt, "i", $editId);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-    $editUser = mysqli_fetch_assoc($result);
-    mysqli_stmt_close($stmt);
-
-    if (!$editUser) {
-        $flash = ['type' => 'danger', 'message' => "User not found.", 'section' => 'top'];
-        $editId = 0;
-        $editValues = null;
-    } elseif ($editValues === null) {
-        $editValues = [
-            'name'    => $editUser['name'],
-            'address' => $editUser['address'] ?? '',
-            'phone'   => $editUser['phone'] ?? '',
-            'email'   => $editUser['email'],
+        $flash = [
+            'type' => 'error',
+            'message' => $error,
+            'section' => $errorSection
         ];
     }
 }
 
 /* =====================================================================
-   STATISTICS (always the full database counts, never filtered)
+   EDIT MODE (GET): ?edit=5
    ===================================================================== */
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && isset($_GET['edit'])) {
+    $requestedId = filter_var(mu_input($_GET, 'edit'), FILTER_VALIDATE_INT);
+
+    if ($requestedId !== false && $requestedId > 0) {
+        $editId = $requestedId;
+    } else {
+        $flash = [
+            'type' => 'error',
+            'message' => "Invalid user ID.",
+            'section' => 'top'
+        ];
+    }
+}
+
+$editUser = null;
+
+if ($editId > 0) {
+    $editStmt = mysqli_prepare(
+        $conn,
+        "SELECT id, user_id, name, address, phone, email, role, status
+         FROM users WHERE id = ? LIMIT 1"
+    );
+
+    if (!$editStmt) {
+        $flash = [
+            'type' => 'error',
+            'message' => "Unable to load this account for editing.",
+            'section' => 'top'
+        ];
+        $editId = 0;
+        $editValues = null;
+    } else {
+        mysqli_stmt_bind_param($editStmt, "i", $editId);
+        $editExecuted = mysqli_stmt_execute($editStmt);
+
+        if ($editExecuted) {
+            $editResult = mysqli_stmt_get_result($editStmt);
+            if ($editResult) {
+                $editUser = mysqli_fetch_assoc($editResult);
+                mysqli_free_result($editResult);
+            }
+        }
+
+        mysqli_stmt_close($editStmt);
+
+        if (!$editUser) {
+            $flash = [
+                'type' => 'error',
+                'message' => "User not found or could not be loaded.",
+                'section' => 'top'
+            ];
+            $editId = 0;
+            $editValues = null;
+        } elseif ($editValues === null) {
+            $editValues = [
+                'name' => $editUser['name'],
+                'address' => $editUser['address'] ?? '',
+                'phone' => $editUser['phone'] ?? '',
+                'email' => $editUser['email']
+            ];
+        }
+    }
+}
+
+/* =====================================================================
+   STATISTICS (full database counts, not affected by the filters)
+   ===================================================================== */
+$totalUsers = 0;
+$activeUsers = 0;
+$disabledUsers = 0;
+$statsError = false;
+
 $statsResult = mysqli_query(
     $conn,
     "SELECT COUNT(*) AS total,
-            SUM(status = 'active')   AS active_count,
-            SUM(status = 'disabled') AS disabled_count
+            COALESCE(SUM(status = 'active'), 0) AS active_count,
+            COALESCE(SUM(status = 'disabled'), 0) AS disabled_count
      FROM users"
 );
-$stats = mysqli_fetch_assoc($statsResult);
-$totalUsers    = (int)$stats['total'];
-$activeUsers   = (int)$stats['active_count'];
-$disabledUsers = (int)$stats['disabled_count'];
+
+if ($statsResult) {
+    $stats = mysqli_fetch_assoc($statsResult);
+    mysqli_free_result($statsResult);
+
+    if ($stats) {
+        $totalUsers = (int) $stats['total'];
+        $activeUsers = (int) $stats['active_count'];
+        $disabledUsers = (int) $stats['disabled_count'];
+    }
+} else {
+    $statsError = true;
+    if (!$flash) {
+        $flash = [
+            'type' => 'error',
+            'message' => "Unable to load user statistics.",
+            'section' => 'top'
+        ];
+    }
+}
 
 /* =====================================================================
-   USERS LIST (search + filters, built safely with a prepared statement)
-   The password column is never selected.
+   USERS LIST (search and filters use a prepared statement)
+   Password is deliberately not selected.
    ===================================================================== */
 $sql = "SELECT id, user_id, name, address, phone, email, role, status, created_at FROM users";
 $where = [];
@@ -303,42 +459,60 @@ $types = '';
 $params = [];
 
 if ($search !== '') {
-    // Escape % and _ so they are searched literally.
+    // Treat %, _ and backslash as ordinary search characters.
     $like = '%' . addcslashes($search, '%_\\') . '%';
     $where[] = "(name LIKE ? OR user_id LIKE ? OR email LIKE ? OR phone LIKE ?)";
     $types .= 'ssss';
-    array_push($params, $like, $like, $like, $like);
+    $params[] = $like;
+    $params[] = $like;
+    $params[] = $like;
+    $params[] = $like;
 }
+
 if ($statusFilter !== '') {
     $where[] = "status = ?";
     $types .= 's';
     $params[] = $statusFilter;
 }
+
 if ($roleFilter !== '') {
     $where[] = "role = ?";
     $types .= 's';
     $params[] = $roleFilter;
 }
+
 if (!empty($where)) {
     $sql .= " WHERE " . implode(" AND ", $where);
 }
+
 $sql .= " ORDER BY created_at DESC, id DESC";
 
-$stmt = mysqli_prepare($conn, $sql);
-if ($types !== '') {
-    mysqli_stmt_bind_param($stmt, $types, ...$params);
-}
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$users = mysqli_fetch_all($result, MYSQLI_ASSOC);
-mysqli_stmt_close($stmt);
+$users = [];
+$listError = '';
+$listStmt = mysqli_prepare($conn, $sql);
 
-$hasFilters = ($search !== '' || $statusFilter !== '' || $roleFilter !== '');
+if (!$listStmt) {
+    $listError = "Unable to prepare the user list. Please try again.";
+} else {
+    $bound = mu_bind_dynamic($listStmt, $types, $params);
+
+    if (!$bound || !mysqli_stmt_execute($listStmt)) {
+        $listError = "Unable to load user accounts. Please try again.";
+    } else {
+        $listResult = mysqli_stmt_get_result($listStmt);
+
+        if ($listResult) {
+            $users = mysqli_fetch_all($listResult, MYSQLI_ASSOC);
+            mysqli_free_result($listResult);
+        } else {
+            $listError = "Unable to read the user records. Please check the database connection.";
+        }
+    }
+
+    mysqli_stmt_close($listStmt);
+}
 
 include __DIR__ . "/includes/admin-header.php";
-// If your other admin pages include the sidebar themselves (and admin-header.php does not),
-// uncomment the next line:
-// include __DIR__ . "/includes/sidebar.php";
 ?>
 
 
@@ -394,9 +568,9 @@ include __DIR__ . "/includes/admin-header.php";
                 <span class="mu-stat-category">ALL ACCOUNTS</span>
             </div>
             <div class="mu-stat-info">
-                <p>Total Users</p>
+                <p>Total Accounts</p>
                 <h4><?= $totalUsers ?></h4>
-                <span>Registered on SOUND</span>
+                <span>Admin and user accounts</span>
             </div>
         </div>
 
@@ -408,7 +582,7 @@ include __DIR__ . "/includes/admin-header.php";
                 <span class="mu-stat-category">ACTIVE</span>
             </div>
             <div class="mu-stat-info">
-                <p>Active Users</p>
+                <p>Active Accounts</p>
                 <h4><?= $activeUsers ?></h4>
                 <span>Accounts currently enabled</span>
             </div>
@@ -422,7 +596,7 @@ include __DIR__ . "/includes/admin-header.php";
                 <span class="mu-stat-category">DISABLED</span>
             </div>
             <div class="mu-stat-info">
-                <p>Disabled Users</p>
+                <p>Disabled Accounts</p>
                 <h4><?= $disabledUsers ?></h4>
                 <span>Accounts currently disabled</span>
             </div>
@@ -541,7 +715,7 @@ include __DIR__ . "/includes/admin-header.php";
                     ACCOUNT LIST
                 </span>
 
-                <h3>All Users</h3>
+                <h3>All Accounts</h3>
 
                 <p>
                     Search, filter and manage the accounts registered on SOUND.
@@ -550,7 +724,7 @@ include __DIR__ . "/includes/admin-header.php";
             </div>
 
             <span class="mu-record-count">
-                Showing <?= count($users) ?> of <?= $totalUsers ?>
+                Showing <?= count($users) ?> of <?= $totalUsers ?> accounts
             </span>
 
         </div>
@@ -604,7 +778,14 @@ include __DIR__ . "/includes/admin-header.php";
         </form>
 
 
-        <?php if ($totalUsers === 0): ?>
+        <?php if ($listError !== ''): ?>
+
+            <div class="mu-alert mu-alert-error" role="alert">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span><?= mu_h($listError) ?></span>
+            </div>
+
+        <?php elseif ($totalUsers === 0): ?>
 
             <!-- Empty State: no users registered -->
             <div class="mu-empty-state">
@@ -754,7 +935,7 @@ include __DIR__ . "/includes/admin-header.php";
 
                                             <form method="post" action="manage-users.php" class="mu-inline-form"
                                                   <?php if ($isActive): ?>
-                                                  onsubmit="return confirm(<?= mu_h(json_encode('Disable the account of "' . $row['name'] . '"? They will no longer be able to use their account.')) ?>);"
+                                                  onsubmit='return confirm(<?= json_encode("Disable the account of \"" . $row["name"] . "\"? They will no longer be able to use their account.", JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) ?>);'
                                                   <?php endif; ?>>
 
                                                 <input type="hidden" name="csrf_token" value="<?= mu_h($csrf) ?>">

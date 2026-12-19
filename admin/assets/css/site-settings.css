@@ -1,0 +1,818 @@
+
+/* =========================================
+   SOUND — SITE SETTINGS
+   AURORA GLASS DESIGN
+========================================= */
+
+
+/* =========================================
+   PAGE INTRODUCTION
+========================================= */
+
+.ss-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.ss-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+.ss-heading-copy {
+    max-width: 650px;
+}
+
+.ss-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 9px;
+
+    color: var(--accent-strong);
+
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.ss-heading-copy h2 {
+    margin-bottom: 9px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+.ss-heading-copy p {
+    color: var(--text-secondary);
+
+    font-size: 0.8rem;
+    line-height: 1.7;
+
+    opacity: 0.85;
+}
+
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.ss-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 22px;
+    padding: 14px 17px;
+
+    border: var(--border-width) solid;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.ss-alert-error {
+    color: var(--danger);
+
+    background: rgba(239, 68, 68, 0.10);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.ss-alert-success {
+    color: var(--success);
+
+    background: rgba(16, 185, 129, 0.10);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+
+/* =========================================
+   LAYOUT: CONTROLS + PREVIEW
+========================================= */
+
+.ss-layout {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 380px;
+
+    gap: 26px;
+    align-items: start;
+}
+
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.ss-card {
+    min-width: 0;
+
+    background: var(--surface);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+.ss-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 25px 28px;
+
+    border-bottom: var(--border-width) solid var(--border);
+}
+
+.ss-card-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+
+    font-size: 1.1rem;
+}
+
+.ss-card-heading h3 {
+    margin-bottom: 5px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.ss-card-heading p {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+.ss-card-heading p strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   FORM SECTIONS
+========================================= */
+
+.ss-section {
+    padding: 28px;
+
+    border-bottom: var(--border-width) solid var(--border);
+}
+
+.ss-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+.ss-section-number {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.ss-section-heading h4 {
+    margin-bottom: 4px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.ss-section-heading p {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+}
+
+
+/* =========================================
+   CHOICE CARDS (radio buttons)
+========================================= */
+
+.ss-options {
+    display: grid;
+    gap: 14px;
+}
+
+.ss-options-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ss-options-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.ss-choice {
+    position: relative;
+
+    min-width: 0;
+
+    display: block;
+    cursor: pointer;
+}
+
+/* The real radio input is hidden but stays keyboard-accessible. */
+.ss-choice input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ss-choice-card {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 18px 10px;
+
+    text-align: center;
+
+    background: var(--surface-solid);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color var(--transition),
+        background var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.ss-choice:hover .ss-choice-card {
+    background: var(--surface-hover);
+    border-color: rgba(var(--accent-rgb), 0.45);
+}
+
+.ss-choice input:checked + .ss-choice-card {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.ss-choice input:focus-visible + .ss-choice-card {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
+}
+
+.ss-choice-card strong {
+    color: var(--text-primary);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.ss-choice-card small {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+.ss-choice-icon {
+    color: var(--accent-strong);
+    font-size: 1.3rem;
+}
+
+
+/* =========================================
+   ACCENT SWATCHES
+   (these are the same five accent colors defined in style.css)
+========================================= */
+
+.ss-swatch[data-accent="violet"] { --swatch: #8B5CF6; }
+.ss-swatch[data-accent="blue"]   { --swatch: #0EA5E9; }
+.ss-swatch[data-accent="green"]  { --swatch: #10B981; }
+.ss-swatch[data-accent="orange"] { --swatch: #F97316; }
+.ss-swatch[data-accent="pink"]   { --swatch: #EC4899; }
+
+.ss-swatch-color {
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    color: #FFFFFF;
+    background: var(--swatch);
+
+    border-radius: 50%;
+
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--swatch) 40%, transparent);
+
+    font-size: 0.9rem;
+}
+
+/* The check mark only shows on the selected swatch. */
+.ss-swatch-color i {
+    opacity: 0;
+    transform: scale(0.5);
+
+    transition:
+        opacity var(--transition),
+        transform var(--transition);
+}
+
+.ss-swatch input:checked + .ss-choice-card .ss-swatch-color i {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Keep the selected swatch ring in the swatch's own color. */
+.ss-swatch input:checked + .ss-choice-card {
+    border-color: var(--swatch);
+
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--swatch) 22%, transparent);
+}
+
+
+/* =========================================
+   BORDER SAMPLES
+========================================= */
+
+.ss-border-sample {
+    width: 44px;
+    height: 32px;
+
+    display: block;
+
+    background: var(--surface);
+
+    border-style: solid;
+    border-color: var(--accent);
+    border-radius: var(--radius-sm);
+}
+
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.ss-actions {
+    display: flex;
+
+    /* Save is first in the HTML; row-reverse shows it on the right. */
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 13px;
+
+    padding: 25px 28px;
+}
+
+.ss-submit-btn {
+    min-height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 20px;
+
+    color: #FFFFFF;
+    background: var(--accent);
+
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+.ss-submit-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 22px rgba(var(--accent-rgb), 0.25);
+}
+
+.ss-submit-btn:active {
+    transform: translateY(0);
+}
+
+.ss-cancel-btn {
+    min-height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 19px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.ss-cancel-btn:hover {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+.ss-submit-btn:focus-visible,
+.ss-cancel-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   LIVE PREVIEW PANEL
+========================================= */
+
+.ss-preview-panel {
+    position: sticky;
+    top: 20px;
+
+    min-width: 0;
+
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+}
+
+.ss-preview-heading {
+    margin-bottom: 20px;
+}
+
+.ss-preview-heading h3 {
+    margin-bottom: 6px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.ss-preview-heading p {
+    color: var(--text-secondary);
+
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   PREVIEW AREA
+   The preview re-declares the Aurora Glass variables inside this box only,
+   so it can show a theme/accent that is different from the page around it.
+   The values are the same as in style.css.
+========================================= */
+
+.ss-preview {
+    /* Dark theme (default) */
+    --bg-primary: #0B1020;
+    --bg-secondary: #111827;
+    --surface: rgba(21, 28, 45, 0.72);
+    --surface-solid: #151C2D;
+    --surface-hover: rgba(35, 45, 66, 0.85);
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --border: rgba(255, 255, 255, 0.10);
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+
+    /* Accent (violet by default) */
+    --accent: #8B5CF6;
+    --accent-rgb: 139, 92, 246;
+    --accent-strong: #A78BFA;
+    --accent-soft: rgba(139, 92, 246, 0.14);
+
+    padding: 22px;
+
+    color: var(--text-primary);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(var(--accent-rgb), 0.16),
+            transparent 55%
+        ),
+        var(--bg-primary);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.ss-preview[data-theme="light"] {
+    --bg-primary: #F5F6FA;
+    --bg-secondary: #FFFFFF;
+    --surface: rgba(255, 255, 255, 0.75);
+    --surface-solid: #FFFFFF;
+    --surface-hover: rgba(235, 238, 248, 0.95);
+    --text-primary: #171C2B;
+    --text-secondary: #657084;
+    --border: rgba(15, 23, 42, 0.10);
+    --shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+}
+
+.ss-preview[data-accent="blue"] {
+    --accent: #0EA5E9;
+    --accent-rgb: 14, 165, 233;
+    --accent-strong: #38BDF8;
+    --accent-soft: rgba(14, 165, 233, 0.14);
+}
+
+.ss-preview[data-accent="green"] {
+    --accent: #10B981;
+    --accent-rgb: 16, 185, 129;
+    --accent-strong: #34D399;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+}
+
+.ss-preview[data-accent="orange"] {
+    --accent: #F97316;
+    --accent-rgb: 249, 115, 22;
+    --accent-strong: #FB923C;
+    --accent-soft: rgba(249, 115, 22, 0.14);
+}
+
+.ss-preview[data-accent="pink"] {
+    --accent: #EC4899;
+    --accent-rgb: 236, 72, 153;
+    --accent-strong: #F472B6;
+    --accent-soft: rgba(236, 72, 153, 0.14);
+}
+
+
+/* Sample card */
+
+.ss-pv-card {
+    padding: 20px;
+
+    background: var(--surface);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow);
+}
+
+.ss-pv-badge {
+    display: inline-flex;
+
+    padding: 5px 11px;
+
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+
+    border: var(--border-width) solid rgba(var(--accent-rgb), 0.25);
+    border-radius: var(--radius-full);
+
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.ss-pv-heading {
+    margin: 14px 0 6px;
+
+    color: var(--text-primary);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+
+    letter-spacing: -0.4px;
+}
+
+.ss-pv-text {
+    margin-bottom: 16px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.ss-pv-field {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.78rem;
+}
+
+.ss-pv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ss-pv-btn {
+    padding: 10px 15px;
+
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-sm);
+
+    cursor: default;
+}
+
+.ss-pv-btn-primary {
+    color: #FFFFFF;
+    background: var(--accent);
+
+    box-shadow: 0 5px 20px rgba(var(--accent-rgb), 0.22);
+}
+
+.ss-pv-btn-secondary {
+    color: var(--text-primary);
+    background: var(--surface);
+
+    border-color: var(--border);
+}
+
+
+/* Preview summary chips */
+
+.ss-pv-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 18px;
+}
+
+.ss-pv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    color: var(--text-secondary);
+    background: var(--surface-solid);
+
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-full);
+
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.ss-pv-chip i {
+    color: var(--accent-strong);
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .ss-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Show the preview first so changes are visible right away. */
+    .ss-preview-panel {
+        position: static;
+
+        order: -1;
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .ss-card-heading {
+        padding: 22px;
+    }
+
+    .ss-section {
+        padding: 23px;
+    }
+
+    .ss-options-5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+
+    .ss-section {
+        padding: 20px 16px;
+    }
+
+    .ss-options-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ss-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 20px 16px;
+    }
+
+    .ss-submit-btn,
+    .ss-cancel-btn {
+        width: 100%;
+    }
+
+    .ss-preview-panel {
+        padding: 18px;
+    }
+
+}

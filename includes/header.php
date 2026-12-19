@@ -4,6 +4,8 @@ $pageTitle = $pageTitle ?? "SOUND | Entertainment";
 $isLoggedIn = isset($_SESSION['user_db_id'], $_SESSION['role']);
 $userName = $_SESSION['name'] ?? 'User';
 $userRole = $_SESSION['role'] ?? '';
+
+
 ?>
 
 <!DOCTYPE html>
@@ -21,7 +23,13 @@ $userRole = $_SESSION['role'] ?? '';
     <?php if (!empty($pageStylesheet)): ?>
         <link rel="stylesheet" href="<?= htmlspecialchars($pageStylesheet, ENT_QUOTES, 'UTF-8') ?>">
     <?php endif; ?>
+    
+    <?php
+    include_once __DIR__ . "/site-appearance.php";
+    sound_render_appearance_head();
+    ?>
 </head>
+
 
 
 <body>
